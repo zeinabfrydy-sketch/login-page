@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ثبت‌نام باشگاه</title>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 420px;
+      margin: 60px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #1f2937;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      color: #374151;
+      font-size: 14px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: #4f46e5;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #4338ca;
+    }
+    .success {
+      display: none;
+      margin-top: 15px;
+      text-align: center;
+      color: #16a34a;
+      font-size: 14px;
+    }
+.result-box {
+  display: none;
+  position: fixed;
+  bottom: -100%;
+  left: 0;
+  width: 100%;
+  background: #ecfeff;
+  padding: 20px;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -10px 25px rgba(0,0,0,0.2);
+  font-size: 14px;
+  animation: slideUp 0.5s forwards;
+  z-index: 999;
+}
+
+@keyframes slideUp {
+  from { bottom: -100%; }
+  to { bottom: 0; }
+}
+
+#errorMsg {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 6px;
+  display: none;
+}
+
+#backBtn {
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #4f46e5;
+  color: #fff;
+  font-size: 15px;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>فرم ثبت‌نام باشگاه</h1>
+    <form id="registerForm">
+      <label>نام و نام خانوادگی</label>
+     <input type="text" id="fullname" required />
+<small id="nameError" style="color:red; display:none; font-size:12px;">
+  لطفاً نام و نام خانوادگی را درست وارد کنید
+</small>
+
+
+     <label>شماره موبایل</label>
+<div style="display:flex; gap:8px; align-items:center; margin-top:6px;">
+  <span style="display:flex; align-items:center; gap:4px; border:1px solid #d1d5db; padding:8px 10px; border-radius:10px; background:#f9fafb; font-size:14px;">
+    🇮🇷 +98
+  </span>
+  <input
+    type="tel"
+    id="phone"
+    placeholder="9123456789"
+    maxlength="9"
+    style="flex:1;"
+    required
+  />
+</div>
+<small id="phoneError" style="color:red; display:none; font-size:12px;">
+  شماره موبایل معتبر نیست
+</small>
+
+
+      <label>سن</label>
+      <input type="number" required />
+
+      <label>رشته ورزشی</label>
+      <select required>
+        <option value="">انتخاب کنید</option>
+        <option>بدنسازی</option>
+        <option>فوتبال</option>
+        <option>والیبال</option>
+        <option>شنا</option>
+      </select>
+
+      <button type="submit">ثبت‌نام</button>
+    </form>
+<div id="mobileResult" class="result-box">
+  <div id="resultContent"></div>
+  <button id="backBtn">⬅️ بازگشت به فرم</button>
+</div>
+
+    <div class="success" id="successMsg">✅ ثبت‌نام با موفقیت انجام شد</div>
+  </div>
+
+<script>
+  const form = document.getElementById('registerForm');
+  const result = document.getElementById('mobileResult');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const name = form.querySelector('input[type="text"]').value;
+    const phone = '+98' + form.querySelector('input[type="tel"]').value;
+    const age = form.querySelector('input[type="number"]').value;
+    const sport = form.querySelector('select').value;
+
+    result.style.display = 'block';
+    result.innerHTML = `
+      ✅ <strong>ثبت‌نام با موفقیت انجام شد</strong><br><br>
+      👤 نام: ${name}<br>
+      📱 موبایل: ${phone}<br>
+      🎂 سن: ${age}<br>
+      🏋️ رشته: ${sport}
+    `;
+
+    form.reset();
+  });
+</script>
+
+
+</body>
+</html>
